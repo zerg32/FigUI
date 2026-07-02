@@ -1351,7 +1351,7 @@ function applyHmap(gcode, hmap) {
         ? correctedZ(nx, ny, nz)
         : correctedZ(nx, ny, nz) - correctedZ(curX, curY, curZ)
       out.push(replaceOrAppendZ(line, newZ))
-    } else if ((xm || ym) && hasZ && (motionMode === 'G0' || motionMode === 'G1')) {
+    } else if ((xm || ym) && hasZ && motionMode === 'G1') {
       const newZ = absolute
         ? correctedZ(nx, ny, curZ)
         : correctedZ(nx, ny, curZ) - correctedZ(curX, curY, curZ)
